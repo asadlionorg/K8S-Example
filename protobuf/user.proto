@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package user;
+
+option go_package = "github.com/asadlionorg/K8S-Example/protobuf/user;userpb";
+
+service UserService {
+    rpc RegisterUser (RegisterUserRequest) returns (RegisterUserResponse);
+    rpc LoginUser (LoginUserRequest) returns (LoginUserResponse);
+}
+
+message RegisterUserRequest {
+    string username = 1;
+    string password = 2;
+}
+
+message RegisterUserResponse {
+    int64 id = 1;
+    string username = 2;
+}
+
+message LoginUserRequest {
+    string username = 1;
+    string password = 2;
+}
+
+message UserResponse {
+    int64 id = 1;
+    string username = 2;
+}
+
+message LoginUserResponse {
+    UserResponse user = 1;
+}
